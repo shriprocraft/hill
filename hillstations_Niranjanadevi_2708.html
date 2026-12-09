@@ -1,0 +1,978 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA — India's Premier Hill Stations</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* =========================================================
+       GLASSMORPHISM DESIGN SYSTEM & RESET
+    ========================================================= */
+    :root {
+      --glass-bg: rgba(18, 28, 45, 0.45);
+      --glass-bg-hover: rgba(255, 255, 255, 0.2);
+      --glass-card: rgba(15, 23, 42, 0.6);
+      --glass-border: rgba(255, 255, 255, 0.28);
+      --glass-border-glow: rgba(255, 255, 255, 0.6);
+      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      --blur-strength: blur(20px);
+      
+      --text-main: #ffffff;
+      --text-sub: rgba(255, 255, 255, 0.85);
+      --accent-glow: #38bdf8;
+      --accent-warm: #ff7e5f;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      color: var(--text-main);
+      background-color: #070d19;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* HIGH VISIBILITY FULL-PAGE BACKGROUND IMAGE */
+    .bg-hero-container {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: url('https://images.pexels.com/photos/24706550/pexels-photo-24706550.jpeg?auto=compress&cs=tinysrgb&w=1920') no-repeat center center/cover;
+      filter: brightness(0.85) contrast(1.05);
+    }
+
+    /* Soft Gradient Overlay for Text Legibility */
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(7, 13, 25, 0.35) 0%, rgba(15, 23, 42, 0.5) 50%, rgba(7, 13, 25, 0.75) 100%);
+      backdrop-filter: blur(2px);
+    }
+
+    /* Base Glass Utility */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: var(--blur-strength);
+      -webkit-backdrop-filter: var(--blur-strength);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================================
+       GLASS NAVBAR
+    ========================================================= */
+    header {
+      position: sticky;
+      top: 20px;
+      z-index: 100;
+      margin-bottom: 40px;
+    }
+
+    .nav-glass {
+      border-radius: 24px;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .logo i {
+      color: var(--accent-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-sub);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.35);
+      border-color: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.5);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================
+       HERO SECTION
+    ========================================================= */
+    .hero {
+      padding: 60px 0 80px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 30px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      color: var(--accent-glow);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 68px;
+      line-height: 1.1;
+      font-weight: 800;
+      margin-bottom: 20px;
+      background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.85) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    }
+
+    .hero p {
+      font-size: 19px;
+      color: var(--text-sub);
+      max-width: 680px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    /* Search Bar */
+    .search-glass {
+      max-width: 750px;
+      margin: 0 auto;
+      border-radius: 30px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      padding-left: 12px;
+    }
+
+    .search-input-wrap input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 16px;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .search-input-wrap input::placeholder {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .filter-tags {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .tag-btn {
+      padding: 10px 22px;
+      border-radius: 20px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .tag-btn.active, .tag-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.6);
+      color: #fff;
+    }
+
+    /* =========================================================
+       DESTINATIONS GRID SECTION (6 EVEN CARDS)
+    ========================================================= */
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 36px;
+    }
+
+    .section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 700;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+
+    .section-title p {
+      color: var(--text-sub);
+      font-size: 16px;
+    }
+
+    .grid-destinations {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 32px;
+      padding-bottom: 80px;
+    }
+
+    .card-glass {
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: var(--blur-strength);
+      -webkit-backdrop-filter: var(--blur-strength);
+      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-glass:hover {
+      transform: translateY(-8px);
+      border-color: var(--glass-border-glow);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(56, 189, 248, 0.25);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 250px;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .card-glass:hover .card-img-wrap img {
+      transform: scale(1.08);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-location {
+      font-size: 13px;
+      color: var(--accent-glow);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .card-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 20px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.6);
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* =========================================================
+       MODAL POPUP (GLASS)
+    ========================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(16px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-glass {
+      width: 100%;
+      max-width: 700px;
+      border-radius: 32px;
+      padding: 32px;
+      position: relative;
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.active .modal-glass {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    /* =========================================================
+       FULL PROMINENT GLASS FOOTER & SOCIAL ICONS FIX
+    ========================================================= */
+    footer {
+      margin-top: 40px;
+      padding: 60px 0 30px;
+      background: rgba(7, 13, 25, 0.75);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: var(--text-sub);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-top: 16px;
+      max-width: 320px;
+    }
+
+    .footer-col h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-col a {
+      color: var(--text-sub);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--accent-glow);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 13px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .social-links a {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+      text-decoration: none;
+    }
+
+    .social-links a:hover {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: var(--accent-glow);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .social-links a svg {
+      width: 18px;
+      height: 18px;
+      stroke: #ffffff;
+      fill: none;
+      transition: stroke 0.3s ease;
+    }
+
+    .social-links a:hover svg {
+      stroke: var(--accent-glow);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      .hero h1 { font-size: 44px; }
+      .nav-links { display: none; }
+      .search-glass { flex-direction: column; background: transparent; border: none; }
+      .search-input-wrap { width: 100%; background: rgba(15, 23, 42, 0.7); padding: 14px 20px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.25); }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HIGH VISIBILITY BACKGROUND IMAGE & OVERLAY -->
+  <div class="bg-hero-container"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <nav class="nav-glass glass-panel">
+        <a href="#" class="logo">
+          <i data-lucide="mountain-snow"></i>
+          AURA
+        </a>
+        <ul class="nav-links">
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#experiences">Experiences</a></li>
+          <li><a href="#seasons">Best Seasons</a></li>
+        </ul>
+        <a href="#destinations" class="btn-glass">
+          <span>Explore Now</span>
+          <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+        </a>
+      </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-badge">
+        <i data-lucide="compass" style="width: 14px; height: 14px;"></i>
+        Escape To Higher Altitudes
+      </div>
+      <h1>Discover India’s Most <br>Enchanting Hill Stations</h1>
+      <p>Immerse yourself in misty pine forests, serene alpine lakes, and snow-capped Himalayan peaks presented through crystal glass travel cards.</p>
+
+      <!-- Glass Search Bar -->
+      <div class="search-glass glass-panel">
+        <div class="search-input-wrap">
+          <i data-lucide="search" style="color: rgba(255, 255, 255, 0.7);"></i>
+          <input type="text" id="searchInput" placeholder="Search by destination, state, or feature (e.g. Srinagar, Darjeeling, Lake)..." onkeyup="filterDestinations()">
+        </div>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="filter-tags">
+        <button class="tag-btn active" onclick="filterCategory('all', this)">All Destinations</button>
+        <button class="tag-btn" onclick="filterCategory('north', this)">North India</button>
+        <button class="tag-btn" onclick="filterCategory('east', this)">East India</button>
+      </div>
+    </section>
+
+    <!-- DESTINATIONS GRID (6 EVEN CARDS) -->
+    <section id="destinations">
+      <div class="section-title">
+        <div>
+          <h2>Iconic Sanctuaries</h2>
+          <p>6 Handpicked mountain retreats curated for ultimate tranquil getaways</p>
+        </div>
+      </div>
+
+      <div class="grid-destinations" id="destinationsGrid">
+        
+        <!-- Card 1: Darjeeling -->
+        <div class="card-glass" data-region="east" data-title="darjeeling west bengal misty hills kanchenjunga tea">
+          <div class="card-img-wrap">
+            <img src="https://images.pexels.com/photos/35187617/pexels-photo-35187617.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Misty Hills of Darjeeling">
+            <div class="card-badge">
+              <i data-lucide="thermometer-snowflake" style="width: 14px;"></i> 2°C - 18°C
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-location">
+              <i data-lucide="map-pin" style="width: 12px;"></i> West Bengal • Himalayas
+            </div>
+            <h3 class="card-title">Darjeeling</h3>
+            <p class="card-desc">Famous for its misty slopes, iconic UNESCO heritage Toy Train, and sweeping panoramic views of Mt. Kanchenjunga.</p>
+            <div class="card-stats">
+              <div class="stat-item">
+                <span class="stat-label">Elevation</span>
+                <span class="stat-value">2,045 m</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Best Time</span>
+                <span class="stat-value">Mar - May</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Known For</span>
+                <span class="stat-value">Tea & Views</span>
+              </div>
+            </div>
+            <button class="btn-glass" onclick="openModal('Darjeeling', 'West Bengal', '2,045m', 'Famous for Tiger Hill sunrise vistas over Kanchenjunga, British colonial charm, and world-class tea tasting at historic tea estates.', 'https://images.pexels.com/photos/35187617/pexels-photo-35187617.jpeg?auto=compress&cs=tinysrgb&w=800')">Details & Highlights</button>
+          </div>
+        </div>
+
+        <!-- Card 2: Shimla -->
+        <div class="card-glass" data-region="north" data-title="shimla himachal pradesh sunrise hills snow valley">
+          <div class="card-img-wrap">
+            <img src="https://images.pexels.com/photos/30550231/pexels-photo-30550231.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Shimla Hills at Sunrise">
+            <div class="card-badge">
+              <i data-lucide="thermometer-snowflake" style="width: 14px;"></i> -2°C - 22°C
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-location">
+              <i data-lucide="map-pin" style="width: 12px;"></i> Himachal Pradesh
+            </div>
+            <h3 class="card-title">Shimla</h3>
+            <p class="card-desc">The former summer capital of British India, celebrated for stunning sunrise vistas, colonial architecture, and snow peaks.</p>
+            <div class="card-stats">
+              <div class="stat-item">
+                <span class="stat-label">Elevation</span>
+                <span class="stat-value">2,276 m</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Best Time</span>
+                <span class="stat-value">Nov - Feb</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Known For</span>
+                <span class="stat-value">Mall Road</span>
+              </div>
+            </div>
+            <button class="btn-glass" onclick="openModal('Shimla', 'Himachal Pradesh', '2,276m', 'Wander through Mall Road, visit Jakhoo Temple, and experience winter snow fall along scenic pine ridge roads.', 'https://images.pexels.com/photos/30550231/pexels-photo-30550231.jpeg?auto=compress&cs=tinysrgb&w=800')">Details & Highlights</button>
+          </div>
+        </div>
+
+        <!-- Card 3: Nainital -->
+        <div class="card-glass" data-region="north" data-title="nainital uttarakhand boat ride lake hills">
+          <div class="card-img-wrap">
+            <img src="https://images.pexels.com/photos/34792711/pexels-photo-34792711.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Nainital Lake Boat Ride">
+            <div class="card-badge">
+              <i data-lucide="thermometer-snowflake" style="width: 14px;"></i> 0°C - 24°C
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-location">
+              <i data-lucide="map-pin" style="width: 12px;"></i> Uttarakhand • Kumaon
+            </div>
+            <h3 class="card-title">Nainital</h3>
+            <p class="card-desc">A picturesque lake town nestled in an eye-shaped valley with tranquil boating, lush hill trails, and viewpoint cable cars.</p>
+            <div class="card-stats">
+              <div class="stat-item">
+                <span class="stat-label">Elevation</span>
+                <span class="stat-value">2,084 m</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Best Time</span>
+                <span class="stat-value">Mar - Jun</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Known For</span>
+                <span class="stat-value">Naini Lake</span>
+              </div>
+            </div>
+            <button class="btn-glass" onclick="openModal('Nainital', 'Uttarakhand', '2,084m', 'Enjoy memorable boat rides on Naini Lake, take the aerial ropeway to Snow View Point, and explore vibrant local bazaars.', 'https://images.pexels.com/photos/34792711/pexels-photo-34792711.jpeg?auto=compress&cs=tinysrgb&w=800')">Details & Highlights</button>
+          </div>
+        </div>
+
+        <!-- Card 4: Srinagar Dal Lake -->
+        <div class="card-glass" data-region="north" data-title="srinagar dal lake kashmir shikara snowcapped mountain">
+          <div class="card-img-wrap">
+            <img src="https://images.pexels.com/photos/25786565/pexels-photo-25786565.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Dal Lake Srinagar Kashmir">
+            <div class="card-badge">
+              <i data-lucide="thermometer-snowflake" style="width: 14px;"></i> -3°C - 25°C
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-location">
+              <i data-lucide="map-pin" style="width: 12px;"></i> Jammu & Kashmir
+            </div>
+            <h3 class="card-title">Srinagar</h3>
+            <p class="card-desc">Paradise on earth featuring traditional Shikara rides across calm waters of Dal Lake flanked by majestic snowcapped mountains.</p>
+            <div class="card-stats">
+              <div class="stat-item">
+                <span class="stat-label">Elevation</span>
+                <span class="stat-value">1,585 m</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Best Time</span>
+                <span class="stat-value">Apr - Oct</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Known For</span>
+                <span class="stat-value">Dal Lake</span>
+              </div>
+            </div>
+            <button class="btn-glass" onclick="openModal('Srinagar', 'Jammu & Kashmir', '1,585m', 'Experience wooden houseboat stays, vibrant floating flower markets, Mughal gardens, and serene Shikara rides on Dal Lake.', 'https://images.pexels.com/photos/25786565/pexels-photo-25786565.jpeg?auto=compress&cs=tinysrgb&w=800')">Details & Highlights</button>
+          </div>
+        </div>
+
+        <!-- Card 5: Solang & Gulmarg Alpine Peaks -->
+        <div class="card-glass" data-region="north" data-title="snowcapped mountain trees alpine skiing manali gulmarg snow">
+          <div class="card-img-wrap">
+            <img src="https://images.pexels.com/photos/21274219/pexels-photo-21274219.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Snowcapped Alpine Mountain Peak">
+            <div class="card-badge">
+              <i data-lucide="thermometer-snowflake" style="width: 14px;"></i> -10°C - 15°C
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-location">
+              <i data-lucide="map-pin" style="width: 12px;"></i> High Himalayas
+            </div>
+            <h3 class="card-title">Auli & Solang Peaks</h3>
+            <p class="card-desc">Towering snow peaks framed by dense evergreen pine forests, creating Asia’s most captivating winter skiing playgrounds.</p>
+            <div class="card-stats">
+              <div class="stat-item">
+                <span class="stat-label">Elevation</span>
+                <span class="stat-value">2,800 m</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Best Time</span>
+                <span class="stat-value">Dec - Mar</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Known For</span>
+                <span class="stat-value">Ski & Snow</span>
+              </div>
+            </div>
+            <button class="btn-glass" onclick="openModal('Auli & High Peaks', 'Uttarakhand / Himachal', '2,800m', 'Marvel at pristine snow peaks, cable car gondola routes, high-altitude trekking, and world-class ski slopes.', 'https://images.pexels.com/photos/21274219/pexels-photo-21274219.jpeg?auto=compress&cs=tinysrgb&w=800')">Details & Highlights</button>
+          </div>
+        </div>
+
+        <!-- Card 6: Tirthan & Kullu Valley -->
+        <div class="card-glass" data-region="north" data-title="river valley green trees mountain waterfall stream kullu tirthan">
+          <div class="card-img-wrap">
+            <img src="https://images.pexels.com/photos/25995695/pexels-photo-25995695.jpeg?auto=compress&cs=tinysrgb&w=800" alt="River Valley Scene">
+            <div class="card-badge">
+              <i data-lucide="thermometer-snowflake" style="width: 14px;"></i> 5°C - 20°C
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-location">
+              <i data-lucide="map-pin" style="width: 12px;"></i> Northern Valleys
+            </div>
+            <h3 class="card-title">Tirthan & Kullu Valley</h3>
+            <p class="card-desc">Crystal clear alpine rivers carving through emerald pine valleys, offering world-class trout fishing and riverside camping.</p>
+            <div class="card-stats">
+              <div class="stat-item">
+                <span class="stat-label">Elevation</span>
+                <span class="stat-value">1,600 m</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Best Time</span>
+                <span class="stat-value">Mar - Nov</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Known For</span>
+                <span class="stat-value">Rivers & Treks</span>
+              </div>
+            </div>
+            <button class="btn-glass" onclick="openModal('Tirthan Valley', 'Himachal Pradesh', '1,600m', 'Gateway to the Great Himalayan National Park with serene river streams, forest hikes, and pristine natural serenity.', 'https://images.pexels.com/photos/25995695/pexels-photo-25995695.jpeg?auto=compress&cs=tinysrgb&w=800')">Details & Highlights</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL POPUP FOR DETAILS -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-glass glass-panel">
+      <button class="modal-close" onclick="closeModal()">
+        <i data-lucide="x"></i>
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- FULL PROMINENT GLASS FOOTER WITH VISIBLE SOCIAL ICONS -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <i data-lucide="mountain-snow"></i>
+            AURA
+          </a>
+          <p>Curating exceptional high-altitude luxury travel experiences across India’s most breathtaking mountain landscapes.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Destinations</h4>
+          <ul>
+            <li><a href="#destinations">Darjeeling</a></li>
+            <li><a href="#destinations">Shimla</a></li>
+            <li><a href="#destinations">Nainital</a></li>
+            <li><a href="#destinations">Srinagar</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#">Himalayan Treks</a></li>
+            <li><a href="#">Tea Estate Tours</a></li>
+            <li><a href="#">Shikara Cruises</a></li>
+            <li><a href="#">Winter Skiing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul>
+            <li><a href="#">concierge@aura.com</a></li>
+            <li><a href="#">+91 1800-AURA-HILL</a></li>
+            <li><a href="#">New Delhi, India</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 AURA MOUNTAIN GUIDES — ALL RIGHTS RESERVED</p>
+        
+        <!-- VISIBLE INLINE SVG SOCIAL MEDIA ICONS -->
+        <div class="social-links">
+          <!-- Instagram -->
+          <a href="#" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+            </svg>
+          </a>
+          <!-- Twitter / X -->
+          <a href="#" aria-label="Twitter">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>
+            </svg>
+          </a>
+          <!-- Facebook -->
+          <a href="#" aria-label="Facebook">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Modal Handling
+    function openModal(title, state, elevation, desc, img) {
+      const modalOverlay = document.getElementById('modalOverlay');
+      const modalBody = document.getElementById('modalBody');
+
+      modalBody.innerHTML = `
+        <div style="height: 250px; border-radius: 20px; overflow: hidden; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.25);">
+          <img src="${img}" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="color: var(--accent-glow); font-size: 13px; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">${state} • ${elevation}</div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; margin-bottom: 16px;">${title}</h3>
+        <p style="color: var(--text-sub); font-size: 15px; line-height: 1.7; margin-bottom: 24px;">${desc}</p>
+        <button class="btn-glass" style="width: 100%; justify-content: center;" onclick="closeModal()">Close Guide</button>
+      `;
+
+      modalOverlay.classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('active');
+    }
+
+    // Filter Logic
+    function filterCategory(category, button) {
+      document.querySelectorAll('.tag-btn').forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+
+      const cards = document.querySelectorAll('.card-glass');
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-region') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Search Bar Input Filtering
+    function filterDestinations() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.card-glass');
+
+      cards.forEach(card => {
+        const titleData = card.getAttribute('data-title').toLowerCase();
+        if (titleData.includes(query)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
